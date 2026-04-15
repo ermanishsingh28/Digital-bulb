@@ -1,0 +1,150 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  background:linear-gradient(180deg,#0b1220,#07101a);
+  color:#fff;
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  padding:20px;
+}
+
+/* container */
+.scene{
+  width:min(520px,92vw);
+  display:grid;
+  gap:18px;
+  justify-items:center;
+}
+
+
+/* bulb */
+.bulb{
+  width:clamp(110px,28vw,200px);
+  height:clamp(110px,28vw,200px);
+  border-radius:50%;
+  position:relative;
+  transition:background 220ms ease, box-shadow 220ms ease, transform 160ms ease;
+  background:linear-gradient(180deg,#2a2a2a,#181818);
+  box-shadow:0 6px 18px rgba(0,0,0,.5);
+  display:grid;
+  place-items:center;
+  overflow:visible;
+}
+
+/* small filament */
+.filament{
+  width:36%;
+  height:8%;
+  border-radius:6px;
+  background:linear-gradient(90deg,#ffd86b,#ffca2c);
+  opacity:0;
+  transition:opacity 180ms ease, box-shadow 200ms ease;
+}
+
+/* ON = yellow, subtle glow */
+.bulb.on{
+  background:linear-gradient(180deg,#fff6b0 0%, #ffdd64 60%);
+  box-shadow:0 16px 40px rgba(255,185,30,0.28);
+  transform:translateY(-4px);
+}
+.bulb.on .filament{
+  opacity:1;
+  box-shadow:0 0 18px rgba(255,200,60,0.5);
+}
+
+/* OFF = darker with a subtle red tint */
+.bulb.off{
+  background:linear-gradient(180deg,#2a2a2a 0%, #1b0f0f 100%);
+  box-shadow:0 6px 14px rgba(0,0,0,.55);
+}
+.bulb.off .filament{
+  opacity:.35;
+  box-shadow:0 0 6px rgba(255,40,40,0.25);
+}
+
+/* board & switches - simpler style */
+.board{
+  width:100%;
+  max-width:480px;
+  background:#16181a;
+  border-radius:10px;
+  padding:12px;
+  display:flex;
+  gap:12px;
+  align-items:center;
+  justify-content:space-between;
+  box-shadow:0 8px 26px rgba(0,0,0,.6);
+}
+.switches{display:flex;gap:10px}
+.switch{
+  min-width:84px;
+  padding:10px 14px;
+  border-radius:8px;
+  background:#232529;
+  color:#fff;
+  border:0;
+  cursor:pointer;
+  transition:transform 120ms ease, background 140ms ease;
+}
+
+.switch:active{transform:translateY(2px)}
+.switch.active{
+  background:#ffd66a;
+  color:#111;
+  transform:translateY(-2px);
+}
+
+/* socket - minimal */
+.socket{
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+.pins{
+  background:#232323;
+  padding:6px;
+  border-radius:6px;
+  display:flex;
+  gap:6px;
+}
+.pin{width:8px;height:16px;background:#bfbfbf;border-radius:3px}
+.socket-led{
+  width:12px;height:12px;border-radius:50%;
+  background:#7f1b1b;
+  box-shadow:0 0 6px rgba(127,27,27,0.15);
+  transition:background 180ms ease, box-shadow 180ms ease;
+}
+.socket-led.on{
+  background:#2ee06a;
+  box-shadow:0 0 12px rgba(46,224,106,0.45);
+}
+
+/* brand */
+.brand{
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Poppins", Arial, sans-serif;
+  font-size: clamp(12px, 1.6vw, 16px);
+  color: rgba(255,255,255,0.88);
+  letter-spacing: 0.6px;
+  font-weight: 500;
+  text-align: center;
+  margin-bottom: 8px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.55), 0 1px 0 rgba(255,255,255,0.03);
+  transition: color 180ms ease, text-shadow 180ms ease;
+  user-select: none;
+}
+.brand-name{
+  color: #ffd66a;
+  font-weight: 700;
+  margin-left: 6px;
+  text-shadow: 0 6px 18px rgba(255,185,30,0.14), 0 1px 0 rgba(255,255,255,0.02);
+  transition: color 180ms ease, text-shadow 180ms ease;
+}
+
+/* small-screen tweak */
+@media (max-width: 420px){
+  .board{flex-direction:column;align-items:stretch;padding:10px}
+  .socket{width:100%;justify-content:space-between}
+  .brand{ font-size: clamp(11px, 2.6vw, 14px); margin-bottom:6px; }
+  .brand-name{ margin-left:4px; }
+}
